@@ -1,0 +1,13 @@
+{
+  "assignmentNumber": 4116,
+  "project": "Library: Loan / Copy availability",
+  "namespace": "scm-4116",
+  "initialCapacity": 4136,
+  "resources": [
+    { "id": "4116-R1", "capacity": 4136 },
+    { "id": "4116-R2", "capacity": 4141 },
+    { "id": "4116-R3", "capacity": 4146 }
+  ],
+  "businessRule": "A borrower may hold no more than 3 active copies across all titles.",
+  "maxActiveCopiesPerBorrower": 3
+}

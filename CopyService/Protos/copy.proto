@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+option csharp_namespace = "CopyService";
+
+package copies;
+
+service CopyGrpc {
+  rpc GetCopy (GetCopyRequest) returns (CopyReply);
+  rpc ReserveCopy (ReserveCopyRequest) returns (CopyReply);
+  rpc ReleaseCopy (ReleaseCopyRequest) returns (CopyReply);
+}
+
+message GetCopyRequest {
+  string id = 1;
+}
+
+message ReserveCopyRequest {
+  string id = 1;
+  int32 quantity = 2;
+}
+
+message ReleaseCopyRequest {
+  string id = 1;
+  int32 quantity = 2;
+}
+
+message CopyReply {
+  string id = 1; 
+  int32 capacity = 2;
+  int32 available = 3;
+}

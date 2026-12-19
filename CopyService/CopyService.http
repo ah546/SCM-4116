@@ -1,0 +1,6 @@
+@CopyService_HostAddress = http://localhost:5139
+
+GET {{CopyService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
