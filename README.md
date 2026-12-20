@@ -38,7 +38,7 @@ NuGet packages:
 | LoanService | Grpc.Net.Client | 2.85.0 |
 | LoanService | Grpc.Net.ClientFactory | 2.85.0 |
 | LoanService | Grpc.Tools | 2.86.0 |
-| LoanService | Microsoft.AspNetCore.Authentication.JwtBearer | 10.0.* (latest 10.0 patch) |
+| LoanService | Microsoft.AspNetCore.Authentication.JwtBearer | 10.0.16 |
 | LoanService | Swashbuckle.AspNetCore | 11.0.1 |
 | CopyService | Grpc.AspNetCore | 2.85.0 |
 | CopyService | Grpc.Tools | 2.86.0 |
@@ -190,4 +190,5 @@ Labelled logs are in `evidence/`:
 - In-memory storage, one replica per service; state is lost on restart.
 - HTTP, h2c and ws without TLS, for isolated local development only.
 - SOAP endpoints and the CopyService debug port 5139 are unauthenticated and internal only.
+
 
