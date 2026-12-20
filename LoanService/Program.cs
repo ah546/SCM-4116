@@ -313,6 +313,7 @@ app.MapPost("/api/reset",
     }
 });
 
+app.MapSoapEndpoints();
 app.Run();
 
 // ---------- Models ----------

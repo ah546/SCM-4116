@@ -1,0 +1,7 @@
+﻿<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:lib="http://scm4116.example.com/library">
+  <soapenv:Body>
+    <lib:GetAvailabilityRequest>
+      <lib:ResourceId>BAD-ID</lib:ResourceId>
+    </lib:GetAvailabilityRequest>
+  </soapenv:Body>
+</soapenv:Envelope>
