@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261220225505
+Start time: 20261221010255
 Username: DESKTOP-4HG2IDM\PC
 RunAs User: DESKTOP-4HG2IDM\PC
 Configuration Name: 
 Machine: DESKTOP-4HG2IDM (Microsoft Windows NT 10.0.26300.0)
 Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\PC\AppData\Local\Programs\Microsoft VS Code\5333c1dd67\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
-Process ID: 10756
+Process ID: 23204
 PSVersion: 5.1.26100.10248
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
@@ -16,6 +16,14 @@ WSManStackVersion: 3.0
 PSRemotingProtocolVersion: 2.3
 SerializationVersion: 1.1.0.1
 **********************
+Commit: 60e8e3a - Rewrite CI script: test first, then build, load and deploy tagged images
+Image tag: 60e8e3a
+
+=== Check Docker and cluster ===
+
+kubectl context: kind-scm-4116
+
+OK: Check Docker and cluster
 
 === Build CopyService ===
 
@@ -25,31 +33,13 @@ OK: Build CopyService
 
 OK: Build LoanService
 
-=== Docker image CopyService ===
+=== Check local ports are free ===
+OK: Check local ports are free
 
-OK: Docker image CopyService
+=== Start services for tests ===
+OK: Start services for tests
 
-=== Docker image LoanService ===
-
-OK: Docker image LoanService
-
-=== Deploy to Kubernetes ===
-
-OK: Deploy to Kubernetes
-
-=== Restart deployments ===
-
-OK: Restart deployments
-
-=== Wait for copy-service ===
-
-OK: Wait for copy-service
-
-=== Wait for loan-service ===
-
-OK: Wait for loan-service
-
-=== Run tests against the cluster ===
+=== Run test suite ===
 
 == Setup ==
 [PASS] Reset to initial state (admin) -> 200
@@ -136,10 +126,51 @@ OK: Wait for loan-service
 == Cleanup ==
 
 Passed: 64   Failed: 0
-OK: Run tests against the cluster
+OK: Run test suite
 
-CI PASSED
+=== Stop local services ===
+OK: Stop local services
+
+=== Build image CopyService (copy-service-4116:60e8e3a) ===
+
+OK: Build image CopyService (copy-service-4116:60e8e3a)
+
+=== Build image LoanService (loan-service-4116:60e8e3a) ===
+
+OK: Build image LoanService (loan-service-4116:60e8e3a)
+
+=== Load images into kind ===
+
+OK: Load images into kind
+
+=== Namespace and Secret ===
+
+
+OK: Namespace and Secret
+
+=== Deploy to Kubernetes ===
+
+
+OK: Deploy to Kubernetes
+
+=== Wait for copy-service ===
+
+OK: Wait for copy-service
+
+=== Wait for loan-service ===
+
+OK: Wait for loan-service
+
+=== Show deployed images ===
+
+OK: Show deployed images
+
+=== Smoke test on the cluster ===
+4116-R1 capacity=4136 available=4136
+OK: Smoke test on the cluster
+
+CI PASSED (commit 60e8e3a, images copy-service-4116:60e8e3a and loan-service-4116:60e8e3a)
 **********************
 Windows PowerShell transcript end
-End time: 20261220225546
+End time: 20261221010335
 **********************

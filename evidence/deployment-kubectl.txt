@@ -1,0 +1,20 @@
+﻿kubectl get all -n scm-4116 (context: kind-scm-4116) at 2026-12-21T01:05:15
+NAME                                READY   STATUS    RESTARTS   AGE    IP            NODE                     NOMINATED NODE   READINESS GATES
+pod/copy-service-67ff67bdc6-cl9rm   1/1     Running   0          108s   10.244.0.10   scm-4116-control-plane   <none>           <none>
+pod/loan-service-79887d7fdf-ht2t7   1/1     Running   0          108s   10.244.0.11   scm-4116-control-plane   <none>           <none>
+
+NAME                   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)             AGE    SELECTOR
+service/copy-service   ClusterIP   10.96.187.18   <none>        5140/TCP,5139/TCP   168m   app=copy-service
+service/loan-service   ClusterIP   10.96.8.100    <none>        8080/TCP            168m   app=loan-service
+
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS     IMAGES                      SELECTOR
+deployment.apps/copy-service   1/1     1            1           168m   copy-service   copy-service-4116:60e8e3a   app=copy-service
+deployment.apps/loan-service   1/1     1            1           168m   loan-service   loan-service-4116:60e8e3a   app=loan-service
+
+NAME                                      DESIRED   CURRENT   READY   AGE    CONTAINERS     IMAGES                      SELECTOR
+replicaset.apps/copy-service-5bb77659d    0         0         0       168m   copy-service   copy-service-4116:1.0       app=copy-service,pod-template-hash=5bb77659d
+replicaset.apps/copy-service-67ff67bdc6   1         1         1       108s   copy-service   copy-service-4116:60e8e3a   app=copy-service,pod-template-hash=67ff67bdc6
+replicaset.apps/copy-service-7ddbc87d77   0         0         0       129m   copy-service   copy-service-4116:1.0       app=copy-service,pod-template-hash=7ddbc87d77
+replicaset.apps/loan-service-5fbc877985   0         0         0       168m   loan-service   loan-service-4116:1.0       app=loan-service,pod-template-hash=5fbc877985
+replicaset.apps/loan-service-79887d7fdf   1         1         1       108s   loan-service   loan-service-4116:60e8e3a   app=loan-service,pod-template-hash=79887d7fdf
+replicaset.apps/loan-service-f5d96df7d    0         0         0       129m   loan-service   loan-service-4116:1.0       app=loan-service,pod-template-hash=f5d96df7d
