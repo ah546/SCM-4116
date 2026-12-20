@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions name="LibraryAvailability"
+    targetNamespace="http://scm4116.example.com/library"
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:tns="http://scm4116.example.com/library">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://scm4116.example.com/library" elementFormDefault="qualified">
+      <xsd:element name="GetAvailabilityRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ResourceId" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetAvailabilityResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ResourceId" type="xsd:string"/>
+            <xsd:element name="Capacity" type="xsd:int"/>
+            <xsd:element name="Available" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="GetAvailabilityIn">
+    <wsdl:part name="parameters" element="tns:GetAvailabilityRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetAvailabilityOut">
+    <wsdl:part name="parameters" element="tns:GetAvailabilityResponse"/>
+  </wsdl:message>
+  <wsdl:portType name="AvailabilityPort">
+    <wsdl:operation name="GetAvailability">
+      <wsdl:input message="tns:GetAvailabilityIn"/>
+      <wsdl:output message="tns:GetAvailabilityOut"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AvailabilityBinding" type="tns:AvailabilityPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetAvailability">
+      <soap:operation soapAction="http://scm4116.example.com/library/GetAvailability"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AvailabilityService">
+    <wsdl:port name="AvailabilityPort" binding="tns:AvailabilityBinding">
+      <soap:address location="http://localhost:5117/soap/availability"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
