@@ -1,0 +1,122 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261220183219
+Username: DESKTOP-4HG2IDM\PC
+RunAs User: DESKTOP-4HG2IDM\PC
+Configuration Name: 
+Machine: DESKTOP-4HG2IDM (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\PC\AppData\Local\Programs\Microsoft VS Code\661626d0e7\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 36620
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+== Setup ==
+[PASS] Reset to initial state (admin) -> 200
+[PASS] R1 initial availability is 4136
+[PASS] R2 initial availability is 4141
+[PASS] R3 initial availability is 4146
+
+== JWT security ==
+[PASS] Missing token -> 401
+[PASS] Malformed token -> 401
+[PASS] Expired token -> 401
+[PASS] Wrong signature -> 401
+[PASS] Wrong issuer -> 401
+[PASS] Wrong audience -> 401
+[PASS] Valid user token can read -> 200
+[PASS] Valid user token PUT -> 403
+[PASS] Valid user token DELETE -> 403
+[PASS] Valid user token reset -> 403
+[PASS] Admin PUT passes authorization (404 unknown id)
+[PASS] Admin DELETE passes authorization (404 unknown id)
+
+== REST CRUD ==
+[PASS] POST create loan -> 201
+[PASS] Create reserved 2 copies in CopyService
+[PASS] GET by id -> 200
+[PASS] GET unknown id -> 404
+[PASS] PUT quantity 2 -> 3 (admin) -> 200
+[PASS] Update adjusted CopyService
+[PASS] DELETE cancel (admin) -> 200
+[PASS] Cancel released the copies
+[PASS] Duplicate DELETE -> 400
+[PASS] Duplicate DELETE did not change availability
+[PASS] PUT on cancelled loan -> 400
+[PASS] Availability unchanged after rejected PUT
+
+== Business rule boundaries (max 3 active copies per borrower) ==
+[PASS] Exactly 3 copies is allowed -> 201
+[PASS] 4th copy for the same borrower -> 400
+[PASS] 4th copy on another resource -> 400
+[PASS] Rejected requests left R1 unchanged
+[PASS] Rejected requests left R2 unchanged
+[PASS] Quantity 4 in one request -> 400
+[PASS] Quantity 0 -> 400
+[PASS] Negative quantity -> 400
+[PASS] Empty borrower -> 400
+[PASS] Invalid resource -> 400
+[PASS] Invalid requests left R1 unchanged
+[PASS] PUT that would exceed 3 total copies -> 400
+[PASS] Rejected PUT left availability unchanged
+
+== Insufficient capacity ==
+  ... 300 borrowers booked
+  ... 600 borrowers booked
+  ... 900 borrowers booked
+  ... 1200 borrowers booked
+[PASS] Filled R1 with 1378 borrowers x 3 copies
+[PASS] Last partial booking (2 copies) -> 201
+[PASS] R1 availability is now 0
+[PASS] Request beyond capacity -> 409
+[PASS] Rejected request left availability at 0
+[PASS] Rejected request did not create a loan
+
+== SOAP ==
+[PASS] WSDL is published -> 200
+[PASS] SOAP availability (valid) -> 200
+[PASS] SOAP reports 4136 available
+[PASS] SOAP reflects the REST booking (4135)
+[PASS] SOAP Fault for invalid resource (500, Client)
+[PASS] SOAP Fault for malformed XML
+
+== WebSocket ==
+[PASS] Handshake without token is rejected
+[PASS] Handshake with expired token is rejected
+[PASS] Handshake with valid token succeeds
+[PASS] Subscribe to invalid resource -> error
+[PASS] Invalid JSON -> error message
+[PASS] Subscribe to 4116-R1 -> acknowledged
+[PASS] REST create -> loan.created event
+[PASS] Event has transactionId, resourceId and remainingCapacity 4135
+[PASS] REST update -> loan.updated event (remaining 4134)
+[PASS] REST cancel -> loan.cancelled event (remaining 4136)
+[PASS] No event for a resource the client did not subscribe to
+
+== gRPC failure (CopyService down) ==
+>>> Stop CopyService now (Ctrl+C in its terminal), then press Enter here.
+[PASS] POST while CopyService is down -> 503 (no success)
+[PASS] Failed POST did not create a loan
+[PASS] PUT while CopyService is down -> 503
+[PASS] Failed PUT left the loan quantity at 1
+[PASS] DELETE while CopyService is down -> 503
+[PASS] Failed DELETE left the loan active
+[PASS] Availability endpoint -> 503
+[PASS] SOAP Fault (Server) while CopyService is down
+>>> Start CopyService again (dotnet run), wait until it listens, then press Enter here.
+[PASS] After recovery reset works -> 200
+[PASS] After recovery R1 availability is 4136
+
+== Cleanup ==
+
+Passed: 74   Failed: 0
+**********************
+Windows PowerShell transcript end
+End time: 20261220183426
+**********************
