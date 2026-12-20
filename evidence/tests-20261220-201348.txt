@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261220183219
+Start time: 20261220201348
 Username: DESKTOP-4HG2IDM\PC
 RunAs User: DESKTOP-4HG2IDM\PC
 Configuration Name: 
 Machine: DESKTOP-4HG2IDM (Microsoft Windows NT 10.0.26300.0)
-Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\PC\AppData\Local\Programs\Microsoft VS Code\661626d0e7\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
-Process ID: 36620
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\PC\AppData\Local\Programs\Microsoft VS Code\5333c1dd67\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 19544
 PSVersion: 5.1.26100.10248
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
@@ -118,5 +118,5 @@ SerializationVersion: 1.1.0.1
 Passed: 74   Failed: 0
 **********************
 Windows PowerShell transcript end
-End time: 20261220183426
+End time: 20261220201602
 **********************
